@@ -112,6 +112,8 @@ entrezIDs <- mappedRkeys(hgu133plus2ENTREZID[affyIDs])
 library("org.Hs.eg.db")
 mappedEntrezIDs <- entrezIDs[entrezIDs %in% mappedkeys(org.Hs.egENSEMBLTRANS)]
 ensemblIDs <- mappedRkeys(org.Hs.egENSEMBLTRANS[mappedEntrezIDs])
+## drop Ensembl ID suffixes
+ensemblIDs <- unique(sub("\\..*$", "", ensemblIDs))
 targetMatches <- match(ensemblIDs, hsTargets$target, 0)
 ## same as data(targets)
 targets <- hsTargets[targetMatches,]
